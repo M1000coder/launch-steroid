@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch Steroid — Model every launch channel from visitor to paying customer, track the checklist, date the timeline, and build clean UTM links.</title><meta name="description" content="Model every launch channel from visitor to paying customer, track the checklist, date the timeline, and build clean UTM links. Free, MIT, local-first, one file.">
+<style>:root{--bg:#fdf5f6;--card:#fff;--ink:#17202b;--muted:#5b6b7c;--line:#dbe3ec;--accent:#e11d48;--accent2:#fda4af;--dark:#4c0519;--soft:#ffe4e6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:6px}
+.hero{background:linear-gradient(135deg,var(--dark),var(--accent));color:#fff;padding:2.2rem 1.2rem 1.6rem}
+.hero .wrap,main,footer .wrap{max-width:1080px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:700;opacity:.85}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.02;margin:.3rem 0}.tag{font-size:1.12rem;max-width:42rem;opacity:.95}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.pill{border:1px solid #ffffff66;border-radius:999px;padding:.25rem .7rem;font-size:.85rem}
+main{padding:1.2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;box-shadow:0 2px 14px #0000000d}
+.card h2{margin:.1rem 0 .7rem;font-size:1.15rem}.stat{font-size:1.9rem;font-weight:800;color:var(--accent)}.muted{color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:.55rem 0 .2rem}input,select,textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button,.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.62rem 1rem;font:inherit;font-weight:700;cursor:pointer;display:inline-block}
+button.secondary{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}button.danger{background:#fff;color:#b91c1c;border:1.5px solid #fca5a5;padding:.3rem .6rem}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 1rem}.toolbar .sp{flex:1}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}.badge{display:inline-block;border-radius:999px;padding:.12rem .55rem;font-size:.8rem;font-weight:700;background:var(--soft);color:var(--accent)}
+.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#991b1b}.badge.good{background:#dcfce7;color:#166534}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+footer{padding:1rem 1.2rem 2.5rem;color:var(--muted);font-size:.92rem}.sr{position:absolute;left:-9999px}
+details{margin-top:.8rem}summary{cursor:pointer;font-weight:700;color:var(--accent)}code{background:var(--soft);padding:.1rem .35rem;border-radius:6px;word-break:break-all}
+</style></head><body>
+<header class="hero"><div class="wrap"><p class="eyebrow">Startup Wave · Free · MIT · Local-first</p>
+<h1>Launch Steroid</h1><p class="tag">Model every launch channel from visitor to paying customer, track the checklist, date the timeline, and build clean UTM links.</p>
+<div class="pills"><span class="pill">Channel funnel</span><span class="pill">CAC per signup</span><span class="pill">Launch checklist</span><span class="pill">UTM builder</span></div></div></header>
+<main>
+<div class="toolbar" role="toolbar" aria-label="Data tools">
+<button type="button" id="btn-sample">Load sample</button>
+<button type="button" class="secondary" id="btn-export">Export JSON</button>
+<label class="btn secondary" for="file-import" style="margin:0">Import JSON</label>
+<input class="sr" type="file" id="file-import" accept="application/json,.json" aria-label="Import JSON file">
+<span class="sp"></span><button type="button" class="secondary" id="btn-clear">Clear</button>
+<span id="status" role="status" aria-live="polite" class="muted"></span></div>
+
+<section class="grid" aria-label="Funnel summary">
+<div class="card"><h2>Waitlist signups</h2><p class="stat" id="s-signups">–</p><p class="muted" id="s-signup-rate"></p></div>
+<div class="card"><h2>Activated</h2><p class="stat" id="s-activated">–</p><p class="muted" id="s-act-rate"></p></div>
+<div class="card"><h2>Paying (projected)</h2><p class="stat" id="s-paying">–</p><p class="muted" id="s-revenue"></p></div>
+<div class="card"><h2>Blended CAC / signup</h2><p class="stat" id="s-cac">–</p><p class="muted" id="s-best"></p></div>
+</section>
+<section class="grid" style="margin-top:1rem">
+<div class="card"><h2>1 · Add a channel</h2><form id="chan-form">
+<label for="f-name">Channel</label><input id="f-name" required placeholder="e.g. Product Hunt">
+<div class="row"><div><label for="f-visitors">Visitors</label><input id="f-visitors" type="number" min="0" required value="5000"></div>
+<div><label for="f-cost">Cost ($)</label><input id="f-cost" type="number" min="0" value="0"></div></div>
+<div class="row"><div><label for="f-signup">Visitor → signup %</label><input id="f-signup" type="number" min="0" max="100" step="0.1" required value="12"></div>
+<div><label for="f-act">Signup → activated %</label><input id="f-act" type="number" min="0" max="100" step="0.1" required value="40"></div></div>
+<label for="f-paid">Activated → paying %</label><input id="f-paid" type="number" min="0" max="100" step="0.1" required value="10">
+<p><button type="submit">Add channel</button></p></form>
+<label for="price">Price per paying customer ($ / month)</label><input id="price" type="number" min="0" step="1"></div>
+<div class="card"><h2>2 · UTM link builder</h2>
+<label for="u-url">Landing page URL</label><input id="u-url" placeholder="example.com/launch">
+<div class="row"><div><label for="u-source">Source</label><input id="u-source" placeholder="product-hunt"></div>
+<div><label for="u-medium">Medium</label><input id="u-medium" placeholder="launch"></div></div>
+<div class="row"><div><label for="u-campaign">Campaign</label><input id="u-campaign" placeholder="waitlist-v1"></div>
+<div><label for="u-content">Content (optional)</label><input id="u-content" placeholder="hero-button"></div></div>
+<label for="u-term">Term (optional)</label><input id="u-term" placeholder="keyword">
+<p><code id="u-out" aria-live="polite">Fill in the URL to build your link.</code></p>
+<button type="button" class="secondary" id="u-copy">Copy link</button></div>
+</section>
+<section class="card" style="margin-top:1rem"><h2>3 · Channel funnel</h2>
+<div class="scroll"><table><thead><tr><th>Channel</th><th>Visitors</th><th>Signups</th><th>Activated</th><th>Paying</th><th>CAC</th><th><span class="sr">Actions</span></th></tr></thead>
+<tbody id="channels"></tbody></table></div></section>
+<section class="grid" style="margin-top:1rem">
+<div class="card"><h2>4 · Launch checklist <span class="badge" id="check-badge"></span></h2>
+<div class="bar" role="img" aria-label="Checklist progress"><i id="check-bar"></i></div>
+<ul class="clean" id="checklist"></ul>
+<form id="task-form"><label for="t-label">Add a task</label><input id="t-label" required placeholder="e.g. Email the waitlist">
+<p><button type="submit">Add task</button></p></form></div>
+<div class="card"><h2>5 · Launch timeline</h2>
+<label for="launch-date">Launch date</label><input id="launch-date" type="date">
+<ul class="clean" id="timeline"></ul></div>
+</section>
+
+</main>
+<footer><div class="wrap"><strong>Honest limits:</strong> Funnel rates are your assumptions, not benchmarks — small rate errors compound across three steps. It does not send email, host a waitlist, or read analytics; pair the UTM links with your analytics tool to replace projections with reality. Your data stays in this browser (localStorage) unless you export it. No account, no tracking, no paid API.</div></footer>
+<script>
+const APP_KEY='launch-steroid';
+//PURE_START
+
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,+v||0));
+function channelMetrics(c,price=0){const visitors=+c.visitors||0;
+ const signups=visitors*clamp(c.signupRate,0,100)/100;
+ const activated=signups*clamp(c.activationRate,0,100)/100;
+ const paying=activated*clamp(c.paidRate,0,100)/100;
+ return{visitors,signups,activated,paying,cost:+c.cost||0,
+  cac:signups>0?(+c.cost||0)/signups:0,
+  revenue:paying*(+price||0),
+  visitorToPaying:visitors>0?paying/visitors*100:0}}
+function funnelTotals(channels,price=0){const t={visitors:0,signups:0,activated:0,paying:0,cost:0,revenue:0};
+ channels.forEach(c=>{const m=channelMetrics(c,price);Object.keys(t).forEach(k=>t[k]+=m[k])});
+ t.signupRate=t.visitors>0?t.signups/t.visitors*100:0;
+ t.activationRate=t.signups>0?t.activated/t.signups*100:0;
+ t.paidRate=t.activated>0?t.paying/t.activated*100:0;
+ t.cac=t.signups>0?t.cost/t.signups:0;return t}
+function checklistProgress(tasks){const done=tasks.filter(t=>t.done).length;
+ return{done,total:tasks.length,pct:tasks.length?Math.round(done/tasks.length*100):0}}
+function addDaysISO(iso,days){const d=new Date(iso+'T00:00:00Z');if(isNaN(d))return'';
+ d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
+function timeline(launchISO,milestones){return milestones.map(m=>({label:m.label,offset:m.offset,
+ date:addDaysISO(launchISO,m.offset)})).sort((a,b)=>a.offset-b.offset)}
+function slugify(s){return String(s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function buildUtm(o){let url=String(o.url||'').trim();if(!url)return'';
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+ const params=[['utm_source',o.source],['utm_medium',o.medium],['utm_campaign',o.campaign],
+  ['utm_term',o.term],['utm_content',o.content]]
+  .filter(([,v])=>slugify(v)).map(([k,v])=>k+'='+encodeURIComponent(slugify(v)));
+ if(!params.length)return url;
+ return url+(url.includes('?')?'&':'?')+params.join('&')}
+function validateChannel(c){const e=[];if(!c.name||!String(c.name).trim())e.push('name required');
+ if(!(+c.visitors>=0))e.push('visitors must be >= 0');
+ ['signupRate','activationRate','paidRate'].forEach(k=>{if(!(c[k]>=0&&c[k]<=100))e.push(k+' must be 0-100')});
+ if(!(+c.cost>=0))e.push('cost must be >= 0');return e}
+function bestChannel(channels,price=0){if(!channels.length)return null;
+ return[...channels].sort((a,b)=>channelMetrics(b,price).paying-channelMetrics(a,price).paying)[0]}
+
+//PURE_END
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(+n||0);
+const num=(n,d=1)=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:d});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function persist(state){try{localStorage.setItem(APP_KEY,JSON.stringify(state))}catch(e){}}
+function restore(fallback){try{const s=JSON.parse(localStorage.getItem(APP_KEY));return s&&typeof s==='object'?s:fallback}catch(e){return fallback}}
+function setStatus(m){const el=$('#status');if(el)el.textContent=m}
+function wireToolbar(getState,setState,sample){
+ $('#btn-sample').onclick=()=>{setState(structuredClone(sample));setStatus('Sample data loaded.')};
+ $('#btn-clear').onclick=()=>{if(confirm('Clear all local data for this app?')){localStorage.removeItem(APP_KEY);setState(structuredClone(sample.empty));setStatus('Cleared.')}};
+ $('#btn-export').onclick=()=>{const blob=new Blob([JSON.stringify({app:APP_KEY,version:1,exportedAt:new Date().toISOString(),state:getState()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=APP_KEY+'.json';a.click();URL.revokeObjectURL(a.href);setStatus('JSON exported.')};
+ $('#file-import').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);setState(j.state||j);setStatus('JSON imported.')}catch(err){setStatus('Import failed: invalid JSON.')}})};
+}
+
+
+const MILESTONES=[{label:'Teaser posts + waitlist opens',offset:-14},{label:'Beta invites to first 50 signups',offset:-7},
+ {label:'Press / community outreach',offset:-3},{label:'🚀 Launch day — announce everywhere',offset:0},
+ {label:'Email waitlist: doors are open',offset:1},{label:'Share first results + testimonials',offset:7},
+ {label:'Retro: keep, kill or scale each channel',offset:14}];
+const sample={price:19,launchDate:new Date(Date.now()+14*864e5).toISOString().slice(0,10),channels:[
+ {id:'a',name:'Product Hunt',visitors:8000,signupRate:14,activationRate:45,paidRate:10,cost:0},
+ {id:'b',name:'Short-form video',visitors:30000,signupRate:4,activationRate:30,paidRate:6,cost:300},
+ {id:'c',name:'Founder community',visitors:2500,signupRate:22,activationRate:55,paidRate:14,cost:0},
+ {id:'d',name:'Paid ads test',visitors:6000,signupRate:9,activationRate:35,paidRate:8,cost:1500}],
+ tasks:[{id:'t1',label:'Landing page + waitlist form live',done:true},
+ {id:'t2',label:'Welcome email sequence written',done:true},
+ {id:'t3',label:'Analytics + UTM links on every channel',done:false},
+ {id:'t4',label:'Launch post drafts (3 angles)',done:false},
+ {id:'t5',label:'Support inbox + FAQ ready',done:false},
+ {id:'t6',label:'Rollback / status page plan',done:false}]};
+sample.empty={price:19,launchDate:sample.launchDate,channels:[],tasks:[]};
+let state=restore(structuredClone(sample));
+function utm(){const link=buildUtm({url:$('#u-url').value,source:$('#u-source').value,medium:$('#u-medium').value,
+ campaign:$('#u-campaign').value,term:$('#u-term').value,content:$('#u-content').value});
+ $('#u-out').textContent=link||'Fill in the URL to build your link.';return link}
+function render(){persist(state);$('#price').value=state.price;$('#launch-date').value=state.launchDate;
+ const t=funnelTotals(state.channels,state.price),best=bestChannel(state.channels,state.price);
+ $('#s-signups').textContent=num(t.signups,0);$('#s-signup-rate').textContent=num(t.signupRate,1)+'% of '+num(t.visitors,0)+' visitors';
+ $('#s-activated').textContent=num(t.activated,0);$('#s-act-rate').textContent=num(t.activationRate,1)+'% of signups activate';
+ $('#s-paying').textContent=num(t.paying,0);
+ $('#s-revenue').textContent=money(t.revenue)+'/mo projected · '+num(t.paidRate,1)+'% of activated pay';
+ $('#s-cac').textContent=money(t.cac);
+ $('#s-best').textContent=best?'Most paying customers: '+best.name:'Add a channel to begin.';
+ $('#channels').innerHTML=state.channels.map(c=>{const cm=channelMetrics(c,state.price);
+  return `<tr><td><strong>${esc(c.name)}</strong><br><span class="muted">${c.signupRate}% → ${c.activationRate}% → ${c.paidRate}%</span></td>
+  <td>${num(m.visitors,0)}</td><td>${num(m.signups,0)}</td><td>${num(m.activated,0)}</td><td><strong>${num(m.paying,0)}</strong></td>
+  <td>${money(m.cac)}</td><td><button type="button" class="danger" data-del="${c.id}" aria-label="Delete ${esc(c.name)}">Delete</button></td></tr>`}).join('')
+  ||'<tr><td colspan="7" class="muted">No channels yet — load the sample or add one.</td></tr>';
+ const p=checklistProgress(state.tasks);
+ $('#check-badge').textContent=p.done+'/'+p.total+' · '+p.pct+'%';$('#check-bar').style.width=p.pct+'%';
+ $('#checklist').innerHTML=state.tasks.map(t=>`<li><label style="display:flex;gap:.6rem;align-items:start;margin:0;font-weight:500">
+  <input type="checkbox" data-task="${t.id}" ${t.done?'checked':''} style="width:auto;margin-top:.3rem">
+  <span style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.label)}</span></label></li>`).join('')
+  ||'<li class="muted">No tasks yet.</li>';
+ $('#timeline').innerHTML=timeline(state.launchDate,MILESTONES).map(m=>`<li><strong>${m.date}</strong>
+  <span class="badge">${m.offset===0?'launch':(m.offset>0?'+':'')+m.offset+'d'}</span><br>${esc(m.label)}</li>`).join('');
+ $$('[data-del]').forEach(b=>b.onclick=()=>{state.channels=state.channels.filter(c=>c.id!==b.dataset.del);render()});
+ $$('[data-task]').forEach(cb=>cb.onchange=()=>{const t=state.tasks.find(x=>x.id===cb.dataset.task);if(t)t.done=cb.checked;render()});}
+$('#price').oninput=e=>{state.price=+e.target.value||0;render()};
+$('#launch-date').onchange=e=>{state.launchDate=e.target.value;render()};
+$('#chan-form').onsubmit=e=>{e.preventDefault();
+ const c={id:uid(),name:$('#f-name').value.trim(),visitors:+$('#f-visitors').value,cost:+$('#f-cost').value,
+  signupRate:+$('#f-signup').value,activationRate:+$('#f-act').value,paidRate:+$('#f-paid').value};
+ const errs=validateChannel(c);if(errs.length){setStatus('Check: '+errs.join('; '));return}
+ state.channels.push(c);e.target.reset();render();setStatus(c.name+' added.')};
+$('#task-form').onsubmit=e=>{e.preventDefault();
+ state.tasks.push({id:uid(),label:$('#t-label').value.trim(),done:false});e.target.reset();render()};
+['u-url','u-source','u-medium','u-campaign','u-term','u-content'].forEach(id=>$('#'+id).oninput=utm);
+$('#u-copy').onclick=()=>{const link=utm();if(link&&navigator.clipboard)navigator.clipboard.writeText(link).then(()=>setStatus('UTM link copied.'))};
+wireToolbar(()=>state,s=>{state=Object.assign(structuredClone(sample.empty),s);render()},sample);
+render();utm();
+
+</script></body></html>
