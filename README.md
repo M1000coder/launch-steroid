@@ -42,5 +42,3 @@ aid, not financial, legal or HR advice.
 Nothing leaves your device. No analytics, no network calls, no personal data
 required — the sample data is fictional.
 
-## License
-MIT — free for personal and commercial use. See [LICENSE](LICENSE).
