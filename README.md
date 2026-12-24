@@ -2,7 +2,10 @@
 
 ![Launch Steroid hero](assets/hero.svg)
 
-> **Model every launch channel from visitor to paying customer, track the checklist, date the timeline, and build clean UTM links.**
+**Launch with numbers, not hope.**
+
+> Proof: waitlist funnel conversion at every step, CAC per channel ranked by paying customers, dated checklist/timeline and clean UTM links.
+> **Try it: open `index.html`, enter your funnel, see which channel actually pays.**
 
 ## The problem
 Launch plans live in five tabs: a waitlist guess here, channel hopes there, a checklist in a doc, and UTM links invented on the day — so nobody knows which channel actually produced paying customers.
@@ -41,4 +44,3 @@ aid, not financial, legal or HR advice.
 ## Privacy
 Nothing leaves your device. No analytics, no network calls, no personal data
 required — the sample data is fictional.
-
